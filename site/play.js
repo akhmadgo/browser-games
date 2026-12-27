@@ -9,6 +9,8 @@ if (play) {
   play.hidden = false;
   play.addEventListener('click', start);
   $('stop').addEventListener('click', stop);
+  // A plain link inside a game can leave the frame on a page that does not open there. This brings the game back.
+  $('again').addEventListener('click', () => { closeFrame(); openFrame(); });
   $('full').hidden = !document.fullscreenEnabled;
   $('full').addEventListener('click', async () => {
     try { await player.requestFullscreen(); } catch { /* the browser said no; the game keeps running */ }
@@ -19,6 +21,14 @@ if (play) {
 
 function start() {
   if (frame) return;
+  openFrame();
+  $('tools').hidden = false;
+  document.body.classList.add('playing');
+  for (const el of outside()) el.inert = true;
+  history.pushState({ playing: true }, '');
+}
+
+function openFrame() {
   const d = player.dataset;
   wait = document.createElement('p');
   wait.className = 'wait';
@@ -33,16 +43,16 @@ function start() {
   frame.addEventListener('load', () => { wait.remove(); frame?.focus(); }, { once: true });
   frame.src = d.src;
   $('view').append(wait, frame);
-  $('tools').hidden = false;
-  document.body.classList.add('playing');
-  for (const el of outside()) el.inert = true;
-  history.pushState({ playing: true }, '');
 }
 
-function stop() {
+function closeFrame() {
   frame.remove();
   wait.remove();
   frame = undefined;
+}
+
+function stop() {
+  closeFrame();
   $('tools').hidden = true;
   document.body.classList.remove('playing');
   for (const el of outside()) el.inert = false;

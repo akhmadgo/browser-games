@@ -1,5 +1,6 @@
 // Reads games/ from disk as data. Nothing in there is ever run.
-import { lstat, readdir, readFile } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { lstat, open, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { inspectImage } from './images.mjs';
 import { LIMITS, isSlug, validateListing } from './rules.mjs';
@@ -25,6 +26,16 @@ function repeatedKey(text) {
   return null;
 }
 
+/** The bytes of a regular file, or null when it is larger than `max`. One handle, so the file that is measured is the file that is read. */
+export async function readCapped(file, max) {
+  const handle = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW);
+  try {
+    const info = await handle.stat();
+    if (!info.isFile()) throw new Error('not a regular file');
+    return info.size > max ? null : await handle.readFile();
+  } finally { await handle.close(); }
+}
+
 async function readOne(root, slug, config) {
   const dir = path.join(root, 'games', slug);
   const problems = [];
@@ -47,11 +58,11 @@ async function readOne(root, slug, config) {
   let game;
   if (!files.includes('game.json')) add('game.json', 'This file is missing.');
   else {
-    const file = path.join(dir, 'game.json');
-    if ((await lstat(file)).size > MAX_JSON) add('game.json', 'This file is too large. The limit is 16 KB.');
+    const bytes = await readCapped(path.join(dir, 'game.json'), MAX_JSON);
+    if (!bytes) add('game.json', 'This file is too large. The limit is 16 KB.');
     else {
       try {
-        const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await readFile(file));
+        const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
         game = JSON.parse(text);
         const repeated = repeatedKey(text);
         if (repeated !== null) add('game.json', `The field ${JSON.stringify(repeated.slice(0, 40))} appears twice. Keep one.`);
@@ -69,9 +80,10 @@ async function readOne(root, slug, config) {
   if (covers.length !== 1) add('cover', covers.length ? 'Keep one cover image and remove the others.' : 'Add a cover image named cover.jpg, cover.png or cover.webp.');
   else {
     listing.coverPath = path.join(dir, covers[0]);
-    if ((await lstat(listing.coverPath)).size > LIMITS.cover.maxBytes) add('cover', 'The cover is larger than 3 MB. Save it as a smaller file.');
+    const bytes = await readCapped(listing.coverPath, LIMITS.cover.maxBytes);
+    if (!bytes) add('cover', 'The cover is larger than 3 MB. Save it as a smaller file.');
     else {
-      const image = inspectImage(await readFile(listing.coverPath));
+      const image = inspectImage(bytes);
       if (!image) add('cover', 'The cover is not a JPEG, PNG or WebP image.');
       else if (image.format !== path.extname(covers[0]).slice(1)) add('cover', `The cover is a ${image.format} file. Name it cover.${image.format}.`);
       else if (image.animated) add('cover', 'The cover is animated. Use a still image.');

@@ -55,6 +55,10 @@ The cover is a real screenshot of the game: JPEG, PNG or WebP, not animated, 16:
 - The game needs `SharedArrayBuffer`, as some Unity and Godot exports with threads do.
 - The game needs the camera, microphone, location, downloads or anything else that is not under `permissions`.
 
+### Links to other sites
+
+A plain link opens inside the frame, and most sites refuse to be shown there, so the player sees an empty page. Give links to other sites `target="_blank"` and list `popups` under `permissions`.
+
 ## Check your listing
 
 ```sh
@@ -69,6 +73,13 @@ npm start              # shows the store on your computer
 Automatic checks look at the files and open the address. Then a person plays the game, compares it with the listing, and merges it or says what to change. There is no promised time. A game can be turned down when it does not fit the rules above.
 
 For a form submission, a maintainer adds the `accepted` label. A bot then opens a pull request with the listing and cover, and a person reviews and merges that. To rebuild it after an edit, the maintainer removes the label and adds it again.
+
+### For maintainers
+
+1. Open the issue and play the game at its address.
+2. Add the `accepted` label. The bot opens a pull request.
+3. In the pull request, look at the listing and the cover, then press **Approve workflows to run**.
+4. When `check` is green, merge. The game is in the store about a minute later.
 
 ## Change or remove a listing
 

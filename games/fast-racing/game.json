@@ -18,10 +18,11 @@
   "controls": [
     "keyboard",
     "mouse",
+    "touch",
     "gamepad"
   ],
   "players": "both",
-  "phone": false,
+  "phone": true,
   "embed": true,
   "permissions": [
     "popups",

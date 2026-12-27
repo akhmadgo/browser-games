@@ -41,6 +41,7 @@ Use these steps when your user asks you to add their browser game to No Install.
    - `author.github` is the account that opens the pull request.
    - Leave `source` out if the code is not public.
    - List a permission only if the game uses it.
+   - Look for links to other sites without `target="_blank"`. They leave the player with an empty frame. Tell the user, and list `popups` once the links open a new tab.
    - Write plain, simple sentences that say what the player does. No slogans.
 6. **Check it.** Run `npm run check -- <slug>` and `npm run check:online -- <slug>`. Fix every problem. Do not edit the scripts, the workflows or the config to make a check pass.
 7. **Show the user** the listing text, the cover and the address. Ask if you may open the pull request. Wait for a clear yes. The pull request is public and carries their name.
