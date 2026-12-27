@@ -1,0 +1,12 @@
+{
+  "name": "No Install",
+  "repo": "akhmadgo/noinstall",
+  "url": "https://akhmadgo.github.io/noinstall/",
+  "featured": ["fast-racing", "planet-explorers", "wooster-campus", "caltrain-3d", "every-satellite"],
+  "trustedSameOrigin": [
+    "planet-explorers",
+    "fast-racing",
+    "wafer-to-datacenter",
+    "every-satellite"
+  ]
+}

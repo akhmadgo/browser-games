@@ -1,0 +1,77 @@
+name: Check
+# A pull request from a fork is untrusted. It runs with a read-only token and no secrets, and its
+# games/ folder is first checked as data by the scripts on main.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  merge_group:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      # The checkout whose scripts judge the listings.
+      RULES: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'base' || 'pr' }}
+    steps:
+      - name: Get the change
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Get the trusted rules
+        if: env.RULES == 'base'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: base
+          ref: main # the newest rules, also for an old pull request
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install
+        run: npm ci --ignore-scripts --prefix "$RULES"
+      - name: See what changed
+        id: scope
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            base=$(git -C pr rev-parse 'HEAD^1')
+          else
+            base=$(git -C pr merge-base origin/main HEAD)
+          fi
+          node "$RULES/scripts/pr-scope.mjs" --root pr --base "$base"
+      - name: Check every listing
+        run: node "$RULES/scripts/check.mjs" --root pr
+      - name: Open the changed games
+        if: steps.scope.outputs.slugs != ''
+        env:
+          SLUGS: ${{ steps.scope.outputs.slugs }}
+        run: |
+          read -ra slugs <<< "$SLUGS"
+          node "$RULES/scripts/check.mjs" --online --root pr "${slugs[@]}"
+      # From here on the code of the change itself runs.
+      - name: Install the change
+        if: env.RULES == 'base'
+        working-directory: pr
+        run: npm ci --ignore-scripts
+      - name: Test
+        working-directory: pr
+        run: npm test
+      - name: Build
+        working-directory: pr
+        run: npm run build

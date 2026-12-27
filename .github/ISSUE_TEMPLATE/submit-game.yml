@@ -1,0 +1,136 @@
+name: Submit a game
+description: Add a browser game to the store. You host the game, the store lists it.
+title: 'Game: '
+labels: [submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [guided form](https://akhmadgo.github.io/noinstall/submit/) checks each field while you type and fills in this page for you.
+        After you submit, a bot checks the listing and comments here. Then a person reviews the game.
+  - type: input
+    id: game-title
+    attributes:
+      label: Game title
+      description: '2 to 40 characters.'
+      placeholder: 'Planet Explorers'
+    validations:
+      required: true
+  - type: input
+    id: tagline
+    attributes:
+      label: Tagline
+      description: 'One line that says what the player does. 10 to 90 characters.'
+      placeholder: 'Fly a small ship between planets and land on each one'
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: 'Plain text, 40 to 700 characters. Leave an empty line between paragraphs.'
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Game address
+      description: 'The https address that opens the game. It must be hosted by you or someone who allowed it.'
+      placeholder: 'https://example.com/my-game/'
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source code address
+      description: 'Optional. An https link to the code.'
+      placeholder: 'https://github.com/you/my-game'
+    validations:
+      required: false
+  - type: input
+    id: author
+    attributes:
+      label: Your name or studio
+      description: 'Shown on the game page next to your GitHub name.'
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: Kind
+      description: 'Write game, or explore for an interactive 3D thing without goals.'
+      placeholder: 'game'
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: '1 to 4, with commas between them. Allowed: racing, action, puzzle, platformer, strategy, simulation, adventure, arcade, sports, card, word, rhythm, educational, sandbox, space, story, 3d, multiplayer.'
+      placeholder: 'racing, 3d'
+    validations:
+      required: true
+  - type: input
+    id: controls
+    attributes:
+      label: Controls
+      description: 'One or more, with commas between them. Allowed: keyboard, mouse, touch, gamepad.'
+      placeholder: 'keyboard, mouse'
+    validations:
+      required: true
+  - type: input
+    id: players
+    attributes:
+      label: Players
+      description: 'Write solo, multiplayer or both.'
+      placeholder: 'solo'
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Works on a phone
+      description: 'Write yes or no.'
+      placeholder: 'no'
+    validations:
+      required: true
+  - type: input
+    id: embed
+    attributes:
+      label: Can run inside the store page
+      description: 'Write yes or no. Write no if your site forbids frames or the game needs SharedArrayBuffer. It then opens in its own tab.'
+      placeholder: 'yes'
+    validations:
+      required: true
+  - type: input
+    id: permissions
+    attributes:
+      label: Browser permissions
+      description: 'Optional. Only what the game needs, with commas between them. Allowed: popups, clipboard-write, gamepad, modals.'
+      placeholder: 'none'
+    validations:
+      required: false
+  - type: textarea
+    id: cover
+    attributes:
+      label: Cover image
+      description: 'Drop a real screenshot of the game here. JPEG, PNG or WebP, not animated, at least 960x540. It is cropped to 1280x720. A link to an image on the same site as the game also works.'
+    validations:
+      required: true
+  - type: input
+    id: cover-alt
+    attributes:
+      label: Cover description
+      description: 'What the picture shows, for people who cannot see it. 10 to 140 characters.'
+      placeholder: 'A red ship flies over a blue planet with rings'
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I made this game or have the rights to publish it.
+          required: true
+        - label: The game follows the [content rules](https://github.com/akhmadgo/noinstall/blob/main/CONTRIBUTING.md#what-gets-accepted).
+          required: true

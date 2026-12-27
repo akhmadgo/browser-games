@@ -1,0 +1,184 @@
+name: Intake
+# Everything in the issue is untrusted. The scripts read it from the event file, never from an
+# expression in a shell command.
+# Each path has two jobs. The first opens addresses and decodes the image, and can only read this
+# repository. The second can write. It installs nothing, never decodes the image, builds the listing
+# again with the rules on main, and treats what the first job leaves as untrusted.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions: {}
+
+jobs:
+  validate:
+    if: github.event.action != 'labeled' && github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: intake-validate-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Check the submission
+        run: node scripts/intake.mjs prepare --dir "$RUNNER_TEMP/intake"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: intake
+          path: ${{ runner.temp }}/intake/
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  comment:
+    needs: validate
+    # Also after a crash in the first job, so that the sender hears about it.
+    if: always() && contains(fromJSON('["success", "failure"]'), needs.validate.result)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: intake-comment-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: intake
+          path: ${{ runner.temp }}/intake
+      - name: Write the text
+        run: node scripts/intake.mjs finish --dir "$RUNNER_TEMP/intake" --comment "$RUNNER_TEMP/comment.md"
+      - name: Post one comment
+        env: &comment-env
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: &comment |
+          old=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- noinstall-intake -->"))) | .id' | head -n 1)
+          if [ -n "$old" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$old" -F "body=@$RUNNER_TEMP/comment.md" --silent
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -F "body=@$RUNNER_TEMP/comment.md" --silent
+          fi
+
+  accept:
+    # Only people with triage rights can add a label. The first step asks for write access on top.
+    if: github.event.action == 'labeled' && github.event.label.name == 'accepted' && github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: intake-accept-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    outputs:
+      allowed: ${{ steps.sender.outputs.allowed }}
+    steps:
+      - name: Confirm that a maintainer added the label
+        id: sender
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sender=$(jq -er '.sender.login | select(test("^[A-Za-z0-9-]+$"))' "$GITHUB_EVENT_PATH")
+          access=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$sender/permission" --jq .permission)
+          case "$access" in
+            admin | write) echo "allowed=yes" >> "$GITHUB_OUTPUT" ;;
+            *) echo "The label must be added by someone with write access."; exit 1 ;;
+          esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Check the submission
+        run: node scripts/intake.mjs prepare --dir "$RUNNER_TEMP/intake"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: intake
+          path: ${{ runner.temp }}/intake/
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  publish:
+    needs: accept
+    if: always() && needs.accept.outputs.allowed == 'yes' && contains(fromJSON('["success", "failure"]'), needs.accept.result)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: intake-publish-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: write # push the listing branch
+      pull-requests: write # open the pull request
+      issues: write # explain a failure
+      actions: write # start the check workflow
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: intake
+          path: ${{ runner.temp }}/intake
+      # Uses the issue text as it was when the label was added. The author can edit the issue between
+      # review and label, so the pull request shows the final listing and cover, and a person merges it.
+      - name: Build the listing
+        id: listing
+        run: node scripts/intake.mjs finish --write --dir "$RUNNER_TEMP/intake" --comment "$RUNNER_TEMP/comment.md" --pr-body "$RUNNER_TEMP/pr.md"
+      - name: Explain a failure on the issue
+        if: failure() && steps.listing.outcome == 'failure'
+        env: *comment-env
+        run: *comment
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.listing.outputs.slug }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          branch="listing/$SLUG-$ISSUE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --create "$branch"
+          git add -- "games/$SLUG/game.json" "games/$SLUG/cover.webp"
+          git commit --quiet --message "Add $SLUG"
+          gh auth setup-git
+          # Adding the label again rebuilds the branch from the issue.
+          git push --quiet --force origin "HEAD:refs/heads/$branch"
+          # A fork can have a branch with the same name, so count only pull requests from this repository.
+          open=$(gh pr list --head "$branch" --state open --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [ -z "$open" ]; then
+            gh pr create --base main --head "$branch" --title "Add $SLUG" --body-file "$RUNNER_TEMP/pr.md"
+          fi
+          # Pull requests opened with this token do not start workflows, so start the check here.
+          gh workflow run check.yml --ref "$branch"

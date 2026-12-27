@@ -1,0 +1,28 @@
+{
+  "title": "Caltrain in 3D",
+  "tagline": "See where the trains between San Francisco and Gilroy are, on a 3D map of the line.",
+  "description": "Pick a stop to see the next trains each way, stand on the platform and watch one arrive, or follow a train along the line. Zoom out to see the whole Bay Area.\n\nTrains use live positions and predicted times from 511.org when they are available, and the published timetable otherwise. You can also run time faster or pick another date.\n\nThis is an unofficial project, not run by or connected to Caltrain. Building fronts, many building heights and trees are approximations.",
+  "url": "https://whereismycaltrain.com/",
+  "source": "https://github.com/akhmadgo/caltrain-3d",
+  "author": {
+    "name": "Akhmad Mamirov",
+    "github": "akhmadgo"
+  },
+  "kind": "explore",
+  "tags": [
+    "simulation",
+    "educational",
+    "3d"
+  ],
+  "controls": [
+    "mouse",
+    "touch"
+  ],
+  "players": "solo",
+  "phone": true,
+  "embed": true,
+  "permissions": [],
+  "coverAlt": "A red and white double-deck train on a track between trees and long buildings, with hills behind",
+  "added": "2026-12-26",
+  "status": "live"
+}

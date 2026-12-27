@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Add a game with a guided form
+    url: https://akhmadgo.github.io/noinstall/submit/
+    about: Checks each field while you type, then opens a filled-in issue here.
+  - name: Report a security problem in private
+    url: https://github.com/akhmadgo/noinstall/security/advisories/new
+    about: Use this for a security hole in the store or a harmful game.

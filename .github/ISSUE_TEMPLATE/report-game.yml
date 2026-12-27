@@ -1,0 +1,30 @@
+name: Report a game
+description: Tell us about a game that is broken, harmful or not what it says it is.
+title: 'Report: '
+labels: [report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. To report something harmful in private, use the [private form](https://github.com/akhmadgo/noinstall/security/advisories/new).
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: The name of the game or its address in the store.
+    validations:
+      required: true
+  - type: input
+    id: reason
+    attributes:
+      label: Reason
+      description: For example broken, harmful, misleading, copied, or adult content.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you saw and how to see it again. Leave out personal information.
+    validations:
+      required: true

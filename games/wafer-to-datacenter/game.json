@@ -1,0 +1,27 @@
+{
+  "title": "Wafer to data center",
+  "tagline": "Take a GPU apart in 3D and follow it from a silicon wafer to a running data center.",
+  "description": "Ten stages show how a GPU is made, mounted in a rack and put to work. Each stage assembles itself one part at a time. Drag the slider to pull it apart and put it back, and click a part to read what it does.\n\nIn the last stages, moving dots trace the power, the cooling water and the data. Press Tour to play every stage in order.\n\nIt follows one real system, the NVIDIA GB200 NVL72. The main numbers come from published documents, and the page says which parts are simplified or invented. This is an independent project for learning, not connected to NVIDIA.",
+  "url": "https://akhmadgo.github.io/wafer-to-datacenter/",
+  "source": "https://github.com/akhmadgo/wafer-to-datacenter",
+  "author": {
+    "name": "Akhmad Mamirov",
+    "github": "akhmadgo"
+  },
+  "kind": "explore",
+  "tags": [
+    "educational",
+    "3d"
+  ],
+  "controls": [
+    "mouse",
+    "touch"
+  ],
+  "players": "solo",
+  "phone": true,
+  "embed": true,
+  "permissions": [],
+  "coverAlt": "A row of tall black computer racks with colored dots showing power, water and data in the pipes above",
+  "added": "2026-12-26",
+  "status": "live"
+}

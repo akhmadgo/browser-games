@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://akhmadgo.github.io/noinstall/game.schema.json",
+  "title": "No Install listing",
+  "description": "Hints for editors. scripts/lib/rules.mjs decides what is valid.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "tagline",
+    "description",
+    "url",
+    "author",
+    "kind",
+    "tags",
+    "controls",
+    "players",
+    "phone",
+    "embed",
+    "permissions",
+    "coverAlt",
+    "added",
+    "status"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40,
+      "description": "The name of the game."
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 90,
+      "description": "One line that says what the player does."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 40,
+      "maxLength": 700,
+      "description": "Plain text. Separate paragraphs with an empty line."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s#]+$",
+      "maxLength": 500,
+      "description": "The https address that opens the game. Host it on your own site."
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s#]+$",
+      "maxLength": 500,
+      "description": "Optional. The source code of the game."
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "github"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Your name or studio."
+        },
+        "github": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$",
+          "description": "Your GitHub user name, without @."
+        }
+      }
+    },
+    "kind": {
+      "enum": [
+        "game",
+        "explore"
+      ],
+      "description": "explore is an interactive 3D thing without goals."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "racing",
+          "action",
+          "puzzle",
+          "platformer",
+          "strategy",
+          "simulation",
+          "adventure",
+          "arcade",
+          "sports",
+          "card",
+          "word",
+          "rhythm",
+          "educational",
+          "sandbox",
+          "space",
+          "story",
+          "3d",
+          "multiplayer"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "description": "1 to 4 tags."
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "keyboard",
+          "mouse",
+          "touch",
+          "gamepad"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "description": "How it is played."
+    },
+    "players": {
+      "enum": [
+        "solo",
+        "multiplayer",
+        "both"
+      ]
+    },
+    "phone": {
+      "type": "boolean",
+      "description": "true if it works on a phone."
+    },
+    "embed": {
+      "type": "boolean",
+      "description": "false opens the game in its own tab, for sites that forbid frames and games that need SharedArrayBuffer."
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "popups",
+          "clipboard-write",
+          "gamepad",
+          "modals"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "description": "Extra browser features the game needs. Use [] for none."
+    },
+    "coverAlt": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 140,
+      "description": "What the cover shows, for people who cannot see it."
+    },
+    "added": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "The day the listing was added, YYYY-MM-DD."
+    },
+    "status": {
+      "enum": [
+        "live",
+        "paused"
+      ],
+      "description": "paused takes the game off the store."
+    }
+  }
+}

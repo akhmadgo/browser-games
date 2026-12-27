@@ -1,0 +1,52 @@
+name: Health
+on:
+  schedule:
+    - cron: '23 14 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # No install: this check uses only Node itself.
+      - name: Open every game
+        id: games
+        run: |
+          code=0
+          node scripts/health.mjs --out "$RUNNER_TEMP/report.md" || code=$?
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+          echo "down=$code" >> "$GITHUB_OUTPUT"
+      - name: Update the health issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOWN: ${{ steps.games.outputs.down }}
+        run: |
+          issues="repos/$GITHUB_REPOSITORY/issues"
+          open=$(gh api "$issues?labels=health&state=open&per_page=100" --jq '[.[] | select(.user.login == "github-actions[bot]") | .number][0] // empty')
+          if [ "$DOWN" = 1 ]; then
+            if [ -n "$open" ]; then
+              gh api --method PATCH "$issues/$open" -F "body=@$RUNNER_TEMP/report.md" --silent
+            else
+              gh api --method POST "$issues" -f 'title=Some games do not work' -f 'labels[]=health' -F "body=@$RUNNER_TEMP/report.md" --silent
+            fi
+          elif [ -n "$open" ]; then
+            gh api --method POST "$issues/$open/comments" -F "body=@$RUNNER_TEMP/report.md" --silent
+            gh api --method PATCH "$issues/$open" -f state=closed --silent
+          fi

@@ -1,0 +1,30 @@
+{
+  "title": "Wooster campus walk",
+  "tagline": "Walk a 3D model of the College of Wooster, join clubs, play sports and change the season.",
+  "description": "Walk through Kauke arch, go into 14 residence halls and find a room by its number. Ride a scooter, drive a golf cart, or take the guided tour. Choose the season, the weather and the time of day.\n\nThere is plenty to do on the way: run the track, play nine holes of golf, play tennis or pool, sing by lantern light at the arch, or help fill the arch with snow in winter.\n\nThis is an unofficial project, not made by the college. Some rooms and meeting places are guesses, and the people are invented.",
+  "url": "https://woosterlife.com/",
+  "source": "https://github.com/akhmadgo/wooster-campus",
+  "author": {
+    "name": "Akhmad Mamirov",
+    "github": "akhmadgo"
+  },
+  "kind": "game",
+  "tags": [
+    "simulation",
+    "sandbox",
+    "sports",
+    "3d"
+  ],
+  "controls": [
+    "keyboard",
+    "mouse",
+    "touch"
+  ],
+  "players": "solo",
+  "phone": true,
+  "embed": true,
+  "permissions": [],
+  "coverAlt": "The stone towers of Kauke Hall among red and orange fall trees in warm evening light",
+  "added": "2026-12-26",
+  "status": "live"
+}

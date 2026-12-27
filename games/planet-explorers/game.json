@@ -1,0 +1,34 @@
+{
+  "title": "Planet Explorers",
+  "tagline": "Walk, drive and fly on Mars, the Moon and other worlds, each with its own gravity and air.",
+  "description": "Go anywhere on maps 3 km wide on Mars, the Moon, Titan, Proxima b and an Earth desert, on foot, on wheels or, where there is air, with a drone. On Europa you drive on ice under Jupiter. Mars, the Moon and the desert use measured ground.\n\nPlay 13 story missions about a small crew and their robots, tour a robot factory and watch a launch, or enter 20 events with a quad bike, a buggy and a drone.\n\nMake a room and send the link to race up to five friends. No account. Computers in a room connect directly, so the people in it can see your internet address.\n\nMade for a computer and tested in Chrome. There are touch buttons for phones, but real phones are untested.",
+  "url": "https://akhmadgo.github.io/planet-explorers/",
+  "source": "https://github.com/akhmadgo/planet-explorers",
+  "author": {
+    "name": "Akhmad Mamirov",
+    "github": "akhmadgo"
+  },
+  "kind": "game",
+  "tags": [
+    "space",
+    "racing",
+    "story",
+    "multiplayer"
+  ],
+  "controls": [
+    "keyboard",
+    "mouse",
+    "gamepad"
+  ],
+  "players": "both",
+  "phone": false,
+  "embed": true,
+  "permissions": [
+    "popups",
+    "clipboard-write",
+    "gamepad"
+  ],
+  "coverAlt": "A buggy in the middle of a jump over the ice of Europa, with Jupiter filling the black sky behind it",
+  "added": "2026-12-26",
+  "status": "live"
+}

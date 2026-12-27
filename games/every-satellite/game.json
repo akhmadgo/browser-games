@@ -1,0 +1,29 @@
+{
+  "title": "Every satellite",
+  "tagline": "A 3D globe with about 17,000 working satellites, each one in its computed position.",
+  "description": "Each dot is a real satellite. Click one to fly to it and see its shape, size, operator, height and speed. Search by name, or show only one kind, such as navigation or weather.\n\nDrag the time bar or speed time up to watch them move. Ten short lessons explain why satellites stay up, how a launch works and how they come down.\n\nThe orbit data is a snapshot from December 25, 2026. Positions get worse the further you move from that date, and the page tells you how old the data is. Some of the 3D models are estimates or stand-ins, and they are labelled.",
+  "url": "https://akhmadgo.github.io/every-satellite/",
+  "source": "https://github.com/akhmadgo/every-satellite",
+  "author": {
+    "name": "Akhmad Mamirov",
+    "github": "akhmadgo"
+  },
+  "kind": "explore",
+  "tags": [
+    "space",
+    "educational",
+    "3d"
+  ],
+  "controls": [
+    "keyboard",
+    "mouse",
+    "touch"
+  ],
+  "players": "solo",
+  "phone": true,
+  "embed": true,
+  "permissions": [],
+  "coverAlt": "The Earth in black space, surrounded by a shell of thousands of small dots that are satellites",
+  "added": "2026-12-26",
+  "status": "live"
+}
