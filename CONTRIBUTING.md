@@ -74,6 +74,13 @@ Automatic checks look at the files and open the address. Then a person plays the
 
 For a form submission, a maintainer adds the `accepted` label. A bot then opens a pull request with the listing and cover, and a person reviews and merges that. To rebuild it after an edit, the maintainer removes the label and adds it again.
 
+### For maintainers
+
+1. Open the issue and play the game at its address.
+2. Add the `accepted` label. The bot opens a pull request.
+3. In the pull request, look at the listing and the cover, then press **Approve workflows to run**.
+4. When `check` is green, merge. The game is in the store about a minute later.
+
 ## Change or remove a listing
 
 - **Change it:** open a pull request that edits the files in your folder. Use the GitHub account in `author.github`, so that the reviewer can see it is you.

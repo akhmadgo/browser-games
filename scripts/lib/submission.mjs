@@ -143,7 +143,7 @@ export function renderPullRequest({ slug, game, number }) {
     '- [ ] Play the game at the address in the listing',
     '- [ ] The title, text and cover match the game',
     '- [ ] The sender made the game or has the rights to it',
-    '- [ ] The `check` job passed', '',
+    '- [ ] You pressed "Approve workflows to run" and the `check` job passed', '',
     showListing(game), '',
   ].join('\n'));
 }

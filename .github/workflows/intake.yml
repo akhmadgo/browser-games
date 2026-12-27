@@ -136,7 +136,6 @@ jobs:
       contents: write # push the listing branch
       pull-requests: write # open the pull request
       issues: write # explain a failure
-      actions: write # start the check workflow
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -180,5 +179,4 @@ jobs:
           if [ -z "$open" ]; then
             gh pr create --base main --head "$branch" --title "Add $SLUG" --body-file "$RUNNER_TEMP/pr.md"
           fi
-          # Pull requests opened with this token do not start workflows, so start the check here.
-          gh workflow run check.yml --ref "$branch"
+          # The checks of this pull request wait until a maintainer presses "Approve workflows to run" on it.
