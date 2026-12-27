@@ -13,8 +13,8 @@ export function scopeOf({ files, author, before, after }) {
   const some = (names) => `${names.slice(0, 10).map((n) => short(n, 80)).join(', ')}${names.length > 10 ? ' and more' : ''}`;
   if (outside.length) {
     notices.push(`This changes ${outside.length} ${outside.length === 1 ? 'file' : 'files'} outside the listings: ${some(outside)}.`);
-    // Any file that is not a document can end up in the site, the checks or the tests.
-    if (outside.some((f) => !/\.md$|^LICENSE$/.test(f))) notices.push('It changes more than listings and documents. This can change the site or what the checks do, so a green result is not enough. Read the change.');
+    // Any file that is not a document can end up in the site, the checks or the tests. Coding agents follow AGENTS.md.
+    if (outside.some((f) => !/\.md$|^LICENSE$/.test(f) || /(^|\/)AGENTS\.md$/i.test(f))) notices.push('It changes more than listings and documents. This can change the site or what the checks do, so a green result is not enough. Read the change.');
   }
   const odd = touched.filter((slug) => !isSlug(slug));
   if (odd.length) notices.push(`These folders in games/ do not have a valid name: ${some(odd)}. Read what is in them.`);

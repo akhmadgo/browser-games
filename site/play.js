@@ -65,7 +65,8 @@ function outside() {
   return [...document.body.children, ...document.querySelector('main').children].filter((el) => !el.contains(player));
 }
 
-if (ratingsOn) {
+// Not inside another site's frame: it could hide this page under its own button and collect votes.
+if (ratingsOn && window.top === window.self) {
   const { slug } = document.body.dataset;
   const box = $('rate');
   const stars = [...box.querySelectorAll('input')];

@@ -48,11 +48,10 @@ The listings are also published as [games.json](https://akhmadgo.github.io/noins
 Ratings need a free Cloudflare account. Until this is done, the store shows no stars.
 
 ```sh
-npx wrangler@4.177.0 login
 node ratings/setup.mjs
 ```
 
-The script makes the database, a random key that goes straight to Cloudflare, and the Worker. Then commit the two files it changes, `config/site.json` and `ratings/wrangler.json`. Neither holds a secret.
+The script opens Cloudflare's sign-in page, then makes the database, the Worker and a random key that goes straight to Cloudflare. Then commit the two files it changes, `config/site.json` and `ratings/wrangler.json`. Neither holds a secret.
 
 ## Licence
 
