@@ -1,0 +1,25 @@
+{
+  "title": "Intake test",
+  "tagline": "A test of the form, sent by the store itself",
+  "description": "This entry tests the submission form from start to finish. It will be removed.",
+  "url": "https://woosterlife.com/index.html",
+  "author": {
+    "name": "Test",
+    "github": "akhmadgo"
+  },
+  "kind": "game",
+  "tags": [
+    "simulation",
+    "3d"
+  ],
+  "controls": [
+    "keyboard"
+  ],
+  "players": "solo",
+  "phone": false,
+  "embed": true,
+  "permissions": [],
+  "coverAlt": "A person on a brick path in front of a stone hall",
+  "added": "2026-12-27",
+  "status": "live"
+}
