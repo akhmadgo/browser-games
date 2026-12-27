@@ -55,6 +55,10 @@ The cover is a real screenshot of the game: JPEG, PNG or WebP, not animated, 16:
 - The game needs `SharedArrayBuffer`, as some Unity and Godot exports with threads do.
 - The game needs the camera, microphone, location, downloads or anything else that is not under `permissions`.
 
+### Links to other sites
+
+A plain link opens inside the frame, and most sites refuse to be shown there, so the player sees an empty page. Give links to other sites `target="_blank"` and list `popups` under `permissions`.
+
 ## Check your listing
 
 ```sh

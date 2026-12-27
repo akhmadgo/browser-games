@@ -2,10 +2,10 @@
 // `prepare` opens addresses and decodes the image that a stranger sent, in a job that can only read.
 // `finish` runs in the job that can write. It builds the listing again from the event with the rules on
 // main, and takes only two things from the first job, as untrusted data: the messages and the cover bytes.
-import { lstat, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { isStoredCover } from './images.mjs';
-import { readListings } from './listings.mjs';
+import { readCapped, readListings } from './listings.mjs';
 import { checkOnline } from './online.mjs';
 import { LIMITS, isSlug, validateListing } from './rules.mjs';
 import { buildListing, fetchCover, parseForm, toJson } from './submission.mjs';
@@ -53,9 +53,9 @@ export async function readArtifact(dir) {
     if (!entry.isFile() || (entry.name !== RESULT && entry.name !== COVER)) throw new Error('unexpected file');
   }
   const read = async (name, max) => {
-    const file = path.join(dir, name);
-    if ((await lstat(file)).size > max) throw new Error('file too large');
-    return readFile(file);
+    const bytes = await readCapped(path.join(dir, name), max);
+    if (!bytes) throw new Error('file too large');
+    return bytes;
   };
   const { problems } = JSON.parse(await read(RESULT, MAX_RESULT));
   if (!Array.isArray(problems) || problems.length > MAX_PROBLEMS || !problems.every((p) => typeof p?.field === 'string' && typeof p?.message === 'string')) throw new Error('bad result');

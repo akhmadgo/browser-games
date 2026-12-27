@@ -179,7 +179,7 @@ for (const g of games) {
     body: `<section class="stage"><div class="wrap">
 <div class="player" id="player"${g.embed ? ` data-src="${esc(g.url)}" data-sandbox="${esc(f.sandbox)}" data-allow="${esc(f.allow)}" data-title="${esc(g.title)}"` : ''}>
 <div class="chrome"><span class="name">${esc(g.title)}</span><span class="host">Runs on ${esc(url.hostname)}</span>
-<span class="tools" id="tools" hidden><button type="button" id="full">${icon.full}<span>Full screen</span></button><a href="${esc(g.url)}" target="_blank" rel="noopener">${icon.out}<span>Own tab</span></a><button type="button" id="stop">${icon.close}<span>Close</span></button></span></div>
+<span class="tools" id="tools" hidden><button type="button" id="again">${icon.again}<span>Restart</span></button><button type="button" id="full">${icon.full}<span>Full screen</span></button><a href="${esc(g.url)}" target="_blank" rel="noopener">${icon.out}<span>Own tab</span></a><button type="button" id="stop">${icon.close}<span>Close</span></button></span></div>
 <div class="view" id="view">${coverImg(g, to, { sizes: '(max-width: 1240px) 100vw, 1200px', eager: true })}
 ${g.embed ? `<button class="btn big" id="play" type="button" hidden>${icon.play}<span>Play</span></button><noscript><a class="btn big" href="${esc(g.url)}">${icon.play}<span>Play</span></a></noscript>` : `<a class="btn big" href="${esc(g.url)}" target="_blank" rel="noopener">${icon.play}<span>Play in a new tab</span></a>`}
 </div></div>
