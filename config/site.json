@@ -1,7 +1,7 @@
 {
-  "name": "No Install",
-  "repo": "akhmadgo/noinstall",
-  "url": "https://akhmadgo.github.io/noinstall/",
+  "name": "Browser Games",
+  "repo": "akhmadgo/browser-games",
+  "url": "https://akhmadgo.github.io/browser-games/",
   "featured": ["fast-racing", "planet-explorers", "wooster-campus", "caltrain-3d", "every-satellite"],
   "trustedSameOrigin": [
     "planet-explorers",

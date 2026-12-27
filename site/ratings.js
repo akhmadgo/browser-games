@@ -3,8 +3,8 @@ const api = document.body.dataset.ratings;
 export const ratingsOn = !!api;
 
 const store = {
-  get(k) { try { return localStorage.getItem(`noinstall:${k}`); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(`noinstall:${k}`, v); } catch { /* private window: the vote still counts */ } },
+  get(k) { try { return localStorage.getItem(`browser-games:${k}`); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(`browser-games:${k}`, v); } catch { /* private window: the vote still counts */ } },
 };
 
 export async function loadRatings() {

@@ -41,7 +41,7 @@ function requestOnce(url, addresses, { signal, maxBytes, truncate, accept }) {
       signal,
       agent: false,
       autoSelectFamily: true,
-      headers: { 'user-agent': 'noinstall-check', accept, 'accept-encoding': 'identity' },
+      headers: { 'user-agent': 'browser-games-check', accept, 'accept-encoding': 'identity' },
       lookup: (_host, options, done) => {
         if (options.all) done(null, addresses);
         else done(null, addresses[0].address, addresses[0].family);

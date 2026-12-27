@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import worker, { network } from '../ratings/worker.mjs';
 
-const env = { STORE_URL: 'https://akhmadgo.github.io/noinstall/', get DB() { throw new Error('The database was reached.'); } };
+const env = { STORE_URL: 'https://akhmadgo.github.io/browser-games/', get DB() { throw new Error('The database was reached.'); } };
 const send = (body, headers = {}) => worker.fetch(new Request('https://r.example/v1/ratings/fast-racing', { method: 'POST', body, headers: { origin: 'https://akhmadgo.github.io', 'content-type': 'application/json', ...headers } }), env);
 const voter = '3f2b8c1e-5d4a-4b6c-8e9f-0a1b2c3d4e5f';
 

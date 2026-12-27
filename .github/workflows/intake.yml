@@ -74,7 +74,7 @@ jobs:
           ISSUE: ${{ github.event.issue.number }}
         run: &comment |
           old=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" \
-            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- noinstall-intake -->"))) | .id' | head -n 1)
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- browser-games-intake -->"))) | .id' | head -n 1)
           if [ -n "$old" ]; then
             gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$old" -F "body=@$RUNNER_TEMP/comment.md" --silent
           else

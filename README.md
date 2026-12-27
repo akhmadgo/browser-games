@@ -1,8 +1,8 @@
-<h1><a href="https://akhmadgo.github.io/noinstall/"><img src="site/share.jpg" alt="No Install. Games that open in a tab" width="100%"></a></h1>
+<h1><a href="https://akhmadgo.github.io/browser-games/"><img src="site/share.jpg" alt="Browser Games. Games that open in a tab" width="100%"></a></h1>
 
 A free, open source store for games that run in a browser tab. No download and no account for players, no fees and no upload for authors.
 
-**[Open the store](https://akhmadgo.github.io/noinstall/)** · **[Add your game](https://akhmadgo.github.io/noinstall/submit/)** · [How players are kept safe](https://akhmadgo.github.io/noinstall/safety/)
+**[Open the store](https://akhmadgo.github.io/browser-games/)** · **[Add your game](https://akhmadgo.github.io/browser-games/submit/)** · [How players are kept safe](https://akhmadgo.github.io/browser-games/safety/)
 
 ## Add your game
 
@@ -10,9 +10,9 @@ Your game stays on your own site (GitHub Pages, Cloudflare Pages, Netlify, your 
 
 | Way | Good for |
 |---|---|
-| [Fill in the form](https://akhmadgo.github.io/noinstall/submit/) | Everyone. It checks your answers and opens a filled-in GitHub issue. |
+| [Fill in the form](https://akhmadgo.github.io/browser-games/submit/) | Everyone. It checks your answers and opens a filled-in GitHub issue. |
 | [Open a pull request](CONTRIBUTING.md) | People who know Git. Two files: `game.json` and a cover picture. |
-| Ask your coding agent | Paste: *Add my browser game to the No Install store. Read https://raw.githubusercontent.com/akhmadgo/noinstall/main/AGENTS.md and follow it.* |
+| Ask your coding agent | Paste: *Add my browser game to the Browser Games store. Read https://raw.githubusercontent.com/akhmadgo/browser-games/main/AGENTS.md and follow it.* |
 
 Automatic checks test the link, the text and the picture. Then a person looks at the game before it goes live.
 
@@ -33,15 +33,15 @@ The store is a set of static pages with no accounts and no tracking. Game code n
 You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```sh
-git clone https://github.com/akhmadgo/noinstall.git
-cd noinstall
+git clone https://github.com/akhmadgo/browser-games.git
+cd browser-games
 npm ci --ignore-scripts
-npm start        # builds the site and serves it on http://localhost:4173/noinstall/
+npm start        # builds the site and serves it on http://localhost:4173/browser-games/
 npm test         # tests
 npm run check    # checks every listing
 ```
 
-The listings are also published as [games.json](https://akhmadgo.github.io/noinstall/games.json) for anyone to use.
+The listings are also published as [games.json](https://akhmadgo.github.io/browser-games/games.json) for anyone to use.
 
 ## Turn on ratings
 
