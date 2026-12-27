@@ -31,9 +31,11 @@ A game in the frame cannot:
 
 ## Ratings
 
-Ratings are optional and live in a small Cloudflare Worker in [ratings/](ratings/). It accepts votes only from the store's origin, only for listed games, and at most 5 votes for a game and 60 a day from one network. For each vote it saves the game, the stars, the time and two keyed hashes: one of a random id from the browser, one of the network address. It never saves the address. The key is made at setup and exists only as a Cloudflare secret.
+Ratings are optional and live in a small Cloudflare Worker in [ratings/](ratings/). It accepts votes only from the store's origin and only for listed games. The stars do not appear when another site shows the store in a frame.
 
-Origin checks stop other websites, not scripts. Someone with many network addresses can still add false votes. If that happens, delete the votes that share an address hash.
+For each vote it saves the game, the stars, the day, how often the vote was changed, a random number for the request, and three keyed hashes: of a random id from the browser, of the network address, and of the wider network block. The hashes are different for every game. A separate counter keeps one more hash of the network address for that day, to limit new votes, and is deleted within about two days. The address itself is never saved, and the Worker's logs are off. The key is made at setup and exists only as a Cloudflare secret.
+
+Votes from one network count as one voice in the average, and limits apply to each network, block and day. They are part of the write itself, so parallel requests cannot pass them. Someone with many unrelated addresses can still add false votes. If that happens, group the votes by `block` to find and delete them, then rebuild `totals`.
 
 ## What the checks do
 

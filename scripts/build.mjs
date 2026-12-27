@@ -267,7 +267,7 @@ await put('safety/index.html', page({
 <ul><li><strong>Games can change after review.</strong> Authors update their own sites. A daily check finds broken links and moved sites, but it cannot judge new content.</li>
 <li><strong>A game can still show you anything,</strong> including content from other sites, and it can fill your whole screen or put text on your clipboard after you click in it. No game here needs a password, a card number or a wallet. If one asks, close it and report it.</li>
 <li><strong>“Own tab” leaves the store.</strong> There the game runs like any other website, without the frame's limits.</li>
-<li><strong>The game's site sees your visit,</strong> as any website does. The store itself has no accounts, no cookies and no tracking.</li>${ratings ? '\n<li><strong>Ratings are anonymous.</strong> When you rate a game, the store saves your stars, the time and two scrambled codes: one from a random number kept in your browser, one from your network address. They stop repeat votes. The address itself is not saved.</li>' : ''}</ul>
+<li><strong>The game's site sees your visit,</strong> as any website does. The store itself has no accounts, no cookies and no tracking.</li>${ratings ? '\n<li><strong>Ratings are anonymous.</strong> When you rate a game, the store saves your stars, the day and scrambled codes made from a random number in your browser and from your network address. They limit repeat votes. The address itself is not saved.</li>' : ''}</ul>
 <h2>How a game gets in</h2>
 <p>Every listing is a public change on GitHub. Automatic checks test the link and the picture, then a person looks at the game and accepts it.</p>
 <h2>Report a problem</h2>

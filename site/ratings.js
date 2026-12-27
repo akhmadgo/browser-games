@@ -10,7 +10,7 @@ const store = {
 export async function loadRatings() {
   if (!api) return {};
   try {
-    const r = await fetch(`${api}/v1/ratings`, { signal: AbortSignal.timeout(6000), cache: 'no-cache', credentials: 'omit' });
+    const r = await fetch(`${api}/v1/ratings`, { signal: AbortSignal.timeout(6000), credentials: 'omit' });
     return r.ok ? await r.json() : {};
   } catch { return {}; }
 }
@@ -45,5 +45,7 @@ export async function rate(slug, stars) {
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(body.error ?? 'Your rating was not saved. Try again later.');
   store.set(`rated:${slug}`, stars);
+  // Totals are cached for a minute. Fetch them again, so the voter sees this vote on the next page too.
+  fetch(`${api}/v1/ratings`, { cache: 'reload', credentials: 'omit' }).catch(() => {});
   return body;
 }
