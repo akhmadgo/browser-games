@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        This issue is public. To report something harmful in private, use the [private form](https://github.com/akhmadgo/noinstall/security/advisories/new).
+        This issue is public. To report something harmful in private, use the [private form](https://github.com/akhmadgo/browser-games/security/advisories/new).
   - type: input
     id: game
     attributes:

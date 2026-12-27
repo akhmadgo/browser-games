@@ -4,7 +4,7 @@ import { FetchProblem, isPublicAddress, safeFetch } from '../scripts/lib/net.mjs
 import { checkOnline, framingProblem } from '../scripts/lib/online.mjs';
 import { listing } from './helpers.mjs';
 
-const STORE = 'https://akhmadgo.github.io/noinstall/';
+const STORE = 'https://akhmadgo.github.io/browser-games/';
 const PUBLIC = [{ address: '93.184.216.34', family: 4 }];
 
 /** A fake internet: hosts maps names to addresses, pages maps URLs to responses. */

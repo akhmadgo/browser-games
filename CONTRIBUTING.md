@@ -4,9 +4,9 @@ You host the game on your own site. The store keeps a listing: a small JSON file
 
 ## Three ways to add a game
 
-1. **Use the form.** Fill in <https://akhmadgo.github.io/noinstall/submit/>. It checks each field and opens a filled-in issue on GitHub, where you add the cover. A bot comments on the issue with anything that needs a change. Edit the issue to fix it.
+1. **Use the form.** Fill in <https://akhmadgo.github.io/browser-games/submit/>. It checks each field and opens a filled-in issue on GitHub, where you add the cover. A bot comments on the issue with anything that needs a change. Edit the issue to fix it.
 2. **Open a pull request.** Add two files, `games/<slug>/game.json` and `games/<slug>/cover.jpg` (or `.png` or `.webp`). Copy an existing listing to start. Run `npm ci` and `npm run check` before you push.
-3. **Ask a coding agent.** Tell it: "Read AGENTS.md in github.com/akhmadgo/noinstall and add my game." [AGENTS.md](AGENTS.md) has the steps.
+3. **Ask a coding agent.** Tell it: "Read AGENTS.md in github.com/akhmadgo/browser-games and add my game." [AGENTS.md](AGENTS.md) has the steps.
 
 ## What gets accepted
 
@@ -86,7 +86,7 @@ For a form submission, a maintainer adds the `accepted` label. A bot then opens 
 - **Change it:** open a pull request that edits the files in your folder. Use the GitHub account in `author.github`, so that the reviewer can see it is you.
 - **Pause it:** set `status` to `paused`.
 - **Remove it:** open a pull request that deletes the folder.
-- **No pull request:** use the [report form](https://github.com/akhmadgo/noinstall/issues/new?template=report-game.yml) and say what you want.
+- **No pull request:** use the [report form](https://github.com/akhmadgo/browser-games/issues/new?template=report-game.yml) and say what you want.
 
 New versions of your game need no change here. The store opens whatever is at your address.
 

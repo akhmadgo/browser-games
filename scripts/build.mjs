@@ -58,7 +58,7 @@ for (const g of games) {
   ]);
 }
 
-function page({ title, description, to, pathName, body, script, share = 'share.jpg', shareAlt = 'No Install, a store of browser games', frame = "'none'", nav = '', index = true, bodyClass = '', data = '' }) {
+function page({ title, description, to, pathName, body, script, share = 'share.jpg', shareAlt = 'Browser Games, a store of browser games', frame = "'none'", nav = '', index = true, bodyClass = '', data = '' }) {
   const url = new URL(pathName, site.url).href;
   const csp = `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src ${ratings || "'none'"}; frame-src ${frame}; base-uri 'none'; form-action 'none'`;
   const link = (href, text, key) => `<a href="${to}${href}"${nav === key ? ' aria-current="page"' : ''}>${text}</a>`;
@@ -90,14 +90,14 @@ ${script ? `<script type="module" src="${to}assets/${script}?v=${assetHash[scrip
 <body class="${bodyClass}"${data}${ratings ? ` data-ratings="${esc(ratings)}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="logo" href="${to || './'}" aria-label="No Install, home"><svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true"><path d="M2 32V9a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v23Z" fill="#141414"/><path d="M17 10v14l12-7Z" fill="#ffd426"/></svg><span>No Install</span></a>
+<a class="logo" href="${to || './'}" aria-label="Browser Games, home"><svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true"><path d="M2 32V9a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v23Z" fill="#141414"/><path d="M17 10v14l12-7Z" fill="#ffd426"/></svg><span>Browser Games</span></a>
 <nav aria-label="Main">${link('#games', 'Games', 'games')}${link('submit/', 'Add your game', 'submit')}${link('safety/', 'Safety', 'safety')}</nav>
 </div></header>
 <main id="main">
 ${body}
 </main>
 <footer><div class="wrap">
-<p><strong>No Install</strong> is a free, open source store for browser games. Each game runs on its author's own site and belongs to its author.</p>
+<p><strong>Browser Games</strong> is a free, open source store for browser games. Each game runs on its author's own site and belongs to its author.</p>
 <nav aria-label="Footer"><a href="${to}submit/">Add your game</a><a href="${to}safety/">Safety</a><a href="${repoUrl}">Source on GitHub</a><a href="${repoUrl}/issues/new?template=report-game.yml">Report a game</a><a href="${to}games.json">Listings as JSON</a></nav>
 </div></footer>
 </body>
@@ -128,7 +128,7 @@ const order = [...(site.featured ?? []).map((s) => games.find((g) => g.slug === 
 for (const g of games) if (order.length < 5 && !order.includes(g)) order.push(g);
 const featured = order.slice(0, 5);
 await put('index.html', page({
-  title: 'No Install: free games that open in a browser tab',
+  title: 'Browser Games: free games that open in a tab',
   description: `${games.length} free games and 3D worlds that open in a browser tab. No download and no account. Made a browser game? Add yours.`,
   to: '', pathName: '', script: 'home.js', nav: 'games',
   body: `<section class="hero"><div class="wrap">
@@ -170,9 +170,9 @@ for (const g of games) {
   const more = games.filter((o) => o !== g).sort((a, b) => shared(b) - shared(a)).slice(0, 3);
   const own = `<a class="btn quiet" href="${esc(g.url)}" target="_blank" rel="noopener">${icon.out}<span>Open in its own tab</span></a>`;
   const report = `${repoUrl}/issues/new?${new URLSearchParams({ template: 'report-game.yml', game: g.slug })}`;
-  const badge = `[![Play on No Install](${site.url}badge.svg)](${site.url}g/${g.slug}/)`;
+  const badge = `[![Play on Browser Games](${site.url}badge.svg)](${site.url}g/${g.slug}/)`;
   await put(`g/${g.slug}/index.html`, page({
-    title: `${g.title}: play in your browser | No Install`,
+    title: `${g.title}: play in your browser | Browser Games`,
     description: g.tagline, to, pathName: `g/${g.slug}/`, script: 'play.js', bodyClass: 'game', data: ` data-slug="${g.slug}"`,
     share: `assets/covers/${g.slug}-share.jpg`, shareAlt: g.coverAlt,
     frame: g.embed ? esc(url.origin) : "'none'",
@@ -197,7 +197,7 @@ ${g.source ? `<div><dt>Source</dt><dd><a href="${esc(g.source)}" rel="noopener u
 <div><dt>Problem?</dt><dd><a href="${esc(report)}">Report this game</a></dd></div>
 </dl></section>
 <section class="shelf wrap"><h2>More to play</h2><ul class="grid">${more.map((o) => card(o, to)).join('\n')}</ul></section>
-<section class="wrap"><details class="mine"><summary>Is this your game? Get a badge for your README</summary><p><img src="${to}badge.svg" width="190" height="44" alt="Play on No Install"></p><pre><code>${esc(badge)}</code></pre><p>To change or remove the listing, see <a href="${repoUrl}/blob/main/CONTRIBUTING.md">the contributor guide</a>.</p></details></section>`,
+<section class="wrap"><details class="mine"><summary>Is this your game? Get a badge for your README</summary><p><img src="${to}badge.svg" width="190" height="44" alt="Play on Browser Games"></p><pre><code>${esc(badge)}</code></pre><p>To change or remove the listing, see <a href="${repoUrl}/blob/main/CONTRIBUTING.md">the contributor guide</a>.</p></details></section>`,
   }));
 }
 
@@ -205,7 +205,7 @@ ${g.source ? `<div><dt>Source</dt><dd><a href="${esc(g.source)}" rel="noopener u
 for (const t of genres) {
   const found = games.filter((g) => g.tags.includes(t));
   await put(`genre/${t}/index.html`, page({
-    title: `${genreName(t)} games in your browser | No Install`, description: `Free ${genreName(t).toLowerCase()} games that open in a browser tab. No download and no account.`,
+    title: `${genreName(t)} games in your browser | Browser Games`, description: `Free ${genreName(t).toLowerCase()} games that open in a browser tab. No download and no account.`,
     to: '../../', pathName: `genre/${t}/`, script: 'genre.js',
     body: `<section class="head"><div class="wrap"><h1>${genreName(t)}</h1><p class="row">${genres.filter((o) => o !== t).map((o) => `<a href="../${o}/">${genreName(o)}</a>`).join('')}</p></div></section>
 <section class="shelf wrap"><h2 class="vh">Games</h2><ul class="grid">${found.map((g) => card(g, '../../')).join('\n')}</ul></section>`,
@@ -218,9 +218,9 @@ const input = (id, attrs = '') => `<input id="${id}" name="${id}" ${attrs} aria-
 const checks = (id, label, items, hint = '') => `<fieldset class="field" data-field="${id}"><legend>${label}</legend>${hint ? `<p class="hint">${hint}</p>` : ''}<div class="opts">${items.map(([v, t]) => `<label><input type="checkbox" name="${id}" value="${v}"><span>${t}</span></label>`).join('')}</div><p class="err" id="${id}-err"></p></fieldset>`;
 const radios = (id, label, items) => `<fieldset class="field" data-field="${id}"><legend>${label}</legend><div class="opts">${items.map(([v, t], n) => `<label><input type="radio" name="${id}" value="${v}"${n ? '' : ' checked'}><span>${t}</span></label>`).join('')}</div><p class="err" id="${id}-err"></p></fieldset>`;
 const permText = { popups: 'Open links in a new tab', 'clipboard-write': 'Copy to the clipboard', gamepad: 'Read a gamepad', modals: 'Show alert or confirm boxes' };
-const agentPrompt = `Add my browser game to the No Install store. Read ${`https://raw.githubusercontent.com/${site.repo}/main/AGENTS.md`} and follow it. Show me the listing and the picture before you open the pull request.`;
+const agentPrompt = `Add my browser game to the Browser Games store. Read ${`https://raw.githubusercontent.com/${site.repo}/main/AGENTS.md`} and follow it. Show me the listing and the picture before you open the pull request.`;
 await put('submit/index.html', page({
-  title: 'Add your game | No Install', description: 'List your browser game on No Install. It stays on your own site and you keep every right to it.',
+  title: 'Add your game | Browser Games', description: 'List your game on Browser Games. It stays on your own site and you keep every right to it.',
   to: '../', pathName: 'submit/', script: 'submit.js', nav: 'submit',
   data: ` data-repo="${esc(site.repo)}" data-site="${esc(site.url)}" data-taken="${esc(all.map((g) => g.slug).join(' '))}" data-trusted="${esc(site.trustedSameOrigin.join(' '))}"`,
   body: `<section class="head"><div class="wrap"><h1>Add your game</h1><p>Your game stays on your own site. It needs a public https link, and it must be playable without an install or an account.</p></div></section>
@@ -253,7 +253,7 @@ ${radios('embed', 'Can it run inside the store page?', [['true', 'Yes'], ['false
 
 // Safety
 await put('safety/index.html', page({
-  title: 'Safety | No Install', description: 'How No Install limits what a listed game can do, what it cannot stop, and how to report a problem.',
+  title: 'Safety | Browser Games', description: 'How Browser Games limits what a listed game can do, what it cannot stop, and how to report a problem.',
   to: '../', pathName: 'safety/', nav: 'safety',
   body: `<section class="head"><div class="wrap"><h1>Safety</h1><p>What the store does to limit a listed game, and what it cannot stop.</p></div></section>
 <div class="wrap prose">
@@ -275,7 +275,7 @@ await put('safety/index.html', page({
 </div>`,
 }));
 
-await put('404.html', page({ title: 'Page not found | No Install', description: 'This page does not exist.', to: basePath, pathName: '404.html', index: false,
+await put('404.html', page({ title: 'Page not found | Browser Games', description: 'This page does not exist.', to: basePath, pathName: '404.html', index: false,
   body: `<section class="head"><div class="wrap"><h1>This page does not exist</h1><p>The game may have moved or been taken down. <a href="${basePath}">See all games</a></p></div></section>` }));
 
 await put('games.json', JSON.stringify({ name: site.name, url: site.url, games: games.map(({ dir, coverPath, wide, status, ...g }) => ({ ...g, page: `${site.url}g/${g.slug}/`, cover: `${site.url}assets/covers/${g.slug}.webp` })) }, null, 2));

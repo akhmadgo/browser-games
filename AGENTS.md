@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-Use these steps when your user asks you to add their browser game to No Install. The store holds only a listing. The game stays on the user's own site. [CONTRIBUTING.md](CONTRIBUTING.md) has the table of fields and the content rules.
+Use these steps when your user asks you to add their browser game to Browser Games. The store holds only a listing. The game stays on the user's own site. [CONTRIBUTING.md](CONTRIBUTING.md) has the table of fields and the content rules.
 
 ## Before you start
 
@@ -11,7 +11,7 @@ Use these steps when your user asks you to add their browser game to No Install.
 ## Steps
 
 1. **Read the game's repository.** Learn the title, what the player does, the controls, whether it works on a phone, and whether it is solo or multiplayer. Write only what the code or the running game shows. Ask the user when something is unclear.
-2. **Fork and clone** `github.com/akhmadgo/noinstall`, then run `npm ci`. Create a branch named `add-<slug>`.
+2. **Fork and clone** `github.com/akhmadgo/browser-games`, then run `npm ci`. Create a branch named `add-<slug>`.
 3. **Open the game** in a headless browser at its public address. Look at the response headers. Set `embed` to `false` if the site sends `X-Frame-Options` or a `frame-ancestors` rule that leaves out `https://akhmadgo.github.io`, or if the game needs `SharedArrayBuffer`.
 4. **Take a real screenshot** at 1280x720 while the game is being played. Not a menu, a loading screen, a logo or a generated picture. Save it as `games/<slug>/cover.jpg`, `cover.png` or `cover.webp`, below 3 MB. Look at the image yourself before you go on.
 5. **Write** `games/<slug>/game.json`:

@@ -89,7 +89,7 @@ test('the origin of the store is only for trusted slugs, and never the store its
   assert.deepEqual(fields(listing({ url: own }), 'fast-racing'), []);
   assert.deepEqual(fields(listing({ url: own }), 'moon-hopper'), ['url']);
   assert.deepEqual(fields(listing({ url: own }), undefined), ['url']);
-  assert.deepEqual(fields(listing({ url: 'https://akhmadgo.github.io/noinstall/' }), 'fast-racing'), ['url']);
+  assert.deepEqual(fields(listing({ url: 'https://akhmadgo.github.io/browser-games/' }), 'fast-racing'), ['url']);
   assert.deepEqual(fields(listing({ url: 'https://someone.github.io/x/' })), []);
 });
 

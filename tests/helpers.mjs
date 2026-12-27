@@ -1,6 +1,6 @@
 import { FIELDS } from '../scripts/lib/submission.mjs';
 
-export const SITE = { siteUrl: 'https://akhmadgo.github.io/noinstall/', trustedSameOrigin: ['fast-racing'] };
+export const SITE = { siteUrl: 'https://akhmadgo.github.io/browser-games/', trustedSameOrigin: ['fast-racing'] };
 
 export const listing = (changes = {}) => ({
   title: 'Moon Hopper',

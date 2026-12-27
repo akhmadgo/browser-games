@@ -24,7 +24,7 @@ export const FIELDS = [
   ['confirm', 'Before you submit'],
 ];
 export const CONFIRMATIONS = 2;
-export const MARKER = '<!-- noinstall-intake -->';
+export const MARKER = '<!-- browser-games-intake -->';
 
 // GitHub accepts images up to 10 MB. The stored cover is re-encoded and far smaller.
 const MAX_COVER_BYTES = 10 * 1024 * 1024;

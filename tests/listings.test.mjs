@@ -19,7 +19,7 @@ let hasSharp = true;
 try { createRequire(import.meta.url).resolve('sharp'); } catch { hasSharp = false; }
 
 async function store(t, games) {
-  const root = await mkdtemp(path.join(tmpdir(), 'noinstall-'));
+  const root = await mkdtemp(path.join(tmpdir(), 'browser-games-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(path.join(root, 'config'));
   await writeFile(path.join(root, 'config/site.json'), JSON.stringify(config));

@@ -2,8 +2,8 @@
 
 ## Report a problem
 
-- **In private:** use [GitHub private vulnerability reporting](https://github.com/akhmadgo/noinstall/security/advisories/new). Use this for a hole in the store, or for a listed game that steals data or attacks players.
-- **In public:** use the [report form](https://github.com/akhmadgo/noinstall/issues/new?template=report-game.yml) for a game that is broken, misleading or against the content rules.
+- **In private:** use [GitHub private vulnerability reporting](https://github.com/akhmadgo/browser-games/security/advisories/new). Use this for a hole in the store, or for a listed game that steals data or attacks players.
+- **In public:** use the [report form](https://github.com/akhmadgo/browser-games/issues/new?template=report-game.yml) for a game that is broken, misleading or against the content rules.
 
 ## How the store works
 

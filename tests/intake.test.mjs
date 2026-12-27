@@ -25,7 +25,7 @@ function fakeCover(size = 100) {
   return b;
 }
 async function temp(t) {
-  const dir = await mkdtemp(path.join(tmpdir(), 'noinstall-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'browser-games-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   return dir;
 }
