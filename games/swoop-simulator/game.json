@@ -1,0 +1,31 @@
+{
+  "title": "Swoop Simulator",
+  "tagline": "Dive a small parachute at a desert pond, level out and skim the water",
+  "description": "The parachute is open already. A diving turn builds up speed, and a hand's width above the ground you level out, fly through the gate and drag your feet along the pond as far as the wing carries you.\n\nThe first flight has an instructor. After it there are turns of up to 450 degrees, short tasks, targets on the grass, a table of the best flights and a whole jump from 4000 metres. Everybody who has the page open flies in the same sky.\n\nA crash fades to black. A more realistic version is an option behind an 18+ question. It is a game, not training for real jumps.",
+  "url": "https://www.swoopsim.com/?utm_source=akhmadgo",
+  "author": {
+    "name": "DV Games Studio",
+    "github": "3d-printer-ad5m"
+  },
+  "kind": "game",
+  "tags": [
+    "sports",
+    "simulation",
+    "3d",
+    "multiplayer"
+  ],
+  "controls": [
+    "keyboard",
+    "touch",
+    "gamepad"
+  ],
+  "players": "both",
+  "phone": true,
+  "embed": false,
+  "permissions": [
+    "gamepad"
+  ],
+  "coverAlt": "View from under a parachute: two arms in orange loops, a desert pond with white buoys ahead, height and speed on the screen",
+  "added": "2026-12-30",
+  "status": "live"
+}
